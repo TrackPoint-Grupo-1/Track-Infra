@@ -1,0 +1,4 @@
+curl -X POST http://localhost:8080/usuarios -H "Content-Type: application/json" -d '{"nome": "José da Silva", "email": "jose.usuario@exemplo.com", "senha": "Senha@123", "cargo": "USUARIO", "jornada": 8.0, "area": "Desenvolvimento"}'
+
+curl -X POST http://localhost:8080/usuarios -H "Content-Type: application/json" -d '{"nome": "José da Silva", "email": "jose.gerente@exemplo.com", "senha": "Senha@123", "cargo": "GERENTE", "jornada": 8.0, "area": "Desenvolvimento"}'
+

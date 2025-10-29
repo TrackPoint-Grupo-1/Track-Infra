@@ -1,0 +1,24 @@
+---
+- name: Deploy do Back-end
+  hosts: backend
+  become: yes
+
+  tasks:
+  - name: Criar e iniciar o container do Back-end
+    community.docker.docker_container:
+      name: backend-container
+      image: biacavalcant/track-backend:latest
+      pull: true
+      state: started
+      recreate: true
+      published_ports:
+        - "8080:8080"
+      env:
+        AWS_ACCESS_KEY_ID: "{{ hostvars[inventory_hostname].aws_access_key_id }}"
+        AWS_SECRET_ACCESS_KEY: "{{ hostvars[inventory_hostname].aws_secret_access_key }}"
+        AWS_SESSION_TOKEN: "{{ hostvars[inventory_hostname].aws_session_token }}"
+        AWS_REGION: "{{ hostvars[inventory_hostname].aws_region }}"
+        AWS_BUCKET_NAME: "{{ hostvars[inventory_hostname].aws_bucket_name }}"
+        SPRING_DATASOURCE_URL: "{{ hostvars[inventory_hostname].spring_datasource_url }}"
+        CORS_ALLOWED_ORIGINS: "{{ hostvars[inventory_hostname].CORS_ALLOWED_ORIGINS }}"
+        SERVER_ADDRESS: "0.0.0.0"

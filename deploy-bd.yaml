@@ -1,0 +1,15 @@
+---
+- name: Deploy da database
+  hosts: database
+  become: yes
+  tasks:
+    - name: Construção do container da database 
+      community.docker.docker_container:
+        name: mysql-container
+        image: biacavalcant/database:latest
+        pull: true
+        state: started
+        recreate: true
+        restart_policy: always
+        published_ports:
+        - "3306:3306"
