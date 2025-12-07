@@ -3,7 +3,7 @@
   become: yes
   vars:
     container_name: website-container
-    frontend_image: biacavalcant/track-frontend:1.0
+    frontend_image: biacavalcant/track-frontend:latest 
     nginx_template_src: templates/nginx.conf.j2
     nginx_config_path: /etc/nginx/conf.d/default.conf
     backend_ip: "{{ hostvars[inventory_hostname]['backend_ip'] }}"
